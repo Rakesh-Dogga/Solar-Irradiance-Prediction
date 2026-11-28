@@ -1,0 +1,3 @@
+# Preserve the exact bytes recorded in the portfolio training report.
+/data/nasa_power/prepared/solar_irradiance_2024_50k.csv -text
+/models/nasa_power/portfolio_2024/*.joblib -text

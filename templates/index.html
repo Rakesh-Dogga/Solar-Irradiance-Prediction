@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solar Irradiance Prediction</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <script
+      src="{{ url_for('static', filename='js/script.js') }}"
+      defer
+    ></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-inner">
+        <span class="header-icon" aria-hidden="true">☀</span>
+        <h1>Solar Irradiance Prediction</h1>
+      </div>
+    </header>
+
+    <div class="dashboard">
+      <aside class="sidebar" aria-labelledby="inputHeading">
+        <h2 id="inputHeading">Prediction inputs</h2>
+
+        <form id="manualForm">
+          <fieldset class="location-fields" aria-describedby="locationHint">
+            <legend class="section-label">Location details</legend>
+            <div class="field-grid location-grid">
+              <div class="form-group">
+                <label for="latitude">Latitude <span>(°)</span></label>
+                <input id="latitude" type="number" step="any" min="-90" max="90" />
+              </div>
+              <div class="form-group">
+                <label for="longitude">Longitude <span>(°)</span></label>
+                <input id="longitude" type="number" step="any" min="-180" max="180" />
+              </div>
+              <div class="form-group form-group-wide">
+                <label for="timezone">Timezone</label>
+                <input id="timezone" type="text" list="timezoneSuggestions" placeholder="Asia/Kolkata" spellcheck="false" />
+                <datalist id="timezoneSuggestions">
+                  <option value="Asia/Kolkata"></option>
+                  <option value="Europe/London"></option>
+                  <option value="Australia/Sydney"></option>
+                  <option value="UTC"></option>
+                </datalist>
+              </div>
+            </div>
+            <p id="locationHint" class="field-hint">Location details are optional. Manual predictions use the weather and local times you enter.</p>
+            <button id="locationButton" class="location-button" type="button">Use My Current Location</button>
+          </fieldset>
+
+          <fieldset>
+            <legend class="section-label">Weather conditions</legend>
+            <div class="field-grid">
+              <div class="form-group">
+                <label for="temperatureInput"
+                  >Temperature <span>(°F)</span></label
+                >
+                <input
+                  id="temperatureInput"
+                  type="number"
+                  step="any"
+                  required
+                  placeholder="e.g. 85"
+                />
+              </div>
+              <div class="form-group">
+                <label for="pressureInput">Pressure <span>(inHg)</span></label>
+                <input
+                  id="pressureInput"
+                  type="number"
+                  min="0"
+                  step="any"
+                  required
+                  placeholder="e.g. 29.92"
+                />
+              </div>
+              <div class="form-group">
+                <label for="humidityInput">Humidity <span>(%)</span></label>
+                <input
+                  id="humidityInput"
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="any"
+                  required
+                  placeholder="e.g. 60"
+                />
+              </div>
+              <div class="form-group">
+                <label for="speedInput">Wind speed <span>(mph)</span></label>
+                <input
+                  id="speedInput"
+                  type="number"
+                  min="0"
+                  step="any"
+                  required
+                  placeholder="e.g. 5"
+                />
+              </div>
+              <div class="form-group form-group-wide">
+                <label for="directionInput"
+                  >Wind direction <span>(°)</span></label
+                >
+                <input
+                  id="directionInput"
+                  type="number"
+                  min="0"
+                  max="360"
+                  step="any"
+                  required
+                  placeholder="e.g. 180"
+                />
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend class="section-label">Local times</legend>
+            <div class="field-grid">
+              <div class="form-group form-group-wide">
+                <label for="localTimeInput">Current local time</label>
+                <input id="localTimeInput" type="time" required />
+              </div>
+              <div class="form-group">
+                <label for="sunriseInput">Sunrise time</label>
+                <input id="sunriseInput" type="time" required />
+              </div>
+              <div class="form-group">
+                <label for="sunsetInput">Sunset time</label>
+                <input id="sunsetInput" type="time" required />
+              </div>
+            </div>
+          </fieldset>
+
+          <button id="manualButton" class="predict-button" type="submit">
+            Predict Solar Irradiance
+          </button>
+          <button class="location-button reset-button" type="reset">Reset Inputs</button>
+        </form>
+
+        <p id="status" class="status" role="status" aria-atomic="true">
+          Enter weather and time values manually or use your location to fill
+          them in.
+        </p>
+        <section class="source-credits" aria-labelledby="sourceHeading">
+          <h3 id="sourceHeading">Data Sources &amp; Acknowledgements</h3>
+          <p>Historical weather and irradiance data are provided by the <a href="https://power.larc.nasa.gov/">NASA POWER Project</a> at NASA Langley Research Center, funded through NASA’s Earth Science Division. Solar data credit CERES SYN1deg and weather data credit NASA GMAO MERRA-2 where identified in the exports. The training dataset adapts the <a href="https://power.larc.nasa.gov/docs/services/api/temporal/hourly/">hourly data</a> under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. NASA does not endorse this project.</p>
+          <p>Live weather data from <a href="https://open-meteo.com/">Open-Meteo</a> under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. Values are converted to the form’s units. <a href="https://open-meteo.com/en/terms">Open-Meteo terms</a></p>
+          <p id="mapCredit">Map © 2019 The World Bank. Prepared by Solargis for the Global
+            Solar Atlas 2.0, with funding from the Energy Sector Management
+            Assistance Program (ESMAP). Map shown as published.<br />
+            <a href="https://globalsolaratlas.info/download/india">Map source</a> ·
+            <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> ·
+            <a href="https://globalsolaratlas.info/support/terms-of-use">Global Solar Atlas terms</a>
+          </p>
+        </section>
+      </aside>
+
+      <main class="main-content">
+        <div class="page-heading">
+          <h2>Solar Irradiance Dashboard</h2>
+          <p>
+            Estimate how much sunlight reaches a surface based on weather and
+            the time of day.
+          </p>
+        </div>
+
+        <section id="results" class="card prediction-card" aria-labelledby="predictionHeading" hidden>
+            <h3 class="card-title" id="predictionHeading">
+              Predicted Solar Irradiance
+            </h3>
+            <div class="prediction-layout">
+              <div class="prediction-reading">
+                <div class="radiation-value">
+                  <span id="radiation">--</span>
+                  <span class="radiation-unit">W/m²</span>
+                </div>
+                <p class="irradiance-level">
+                  Irradiance level:
+                  <strong id="irradianceLevel">--</strong>
+                </p>
+                <p class="prediction-note">
+                  This value represents the model's estimated solar irradiance
+                  based on the supplied weather and time parameters.
+                </p>
+              </div>
+
+              <div class="legend-panel">
+                <h4>Irradiance ranges <span>(W/m²)</span></h4>
+                <p class="legend-note">Illustrative categories used by this app.</p>
+                <ul class="irradiance-legend" role="list">
+                  <li class="legend-item">
+                    <span
+                      class="legend-color"
+                      data-irradiance-level="No sunlight"
+                      aria-hidden="true"
+                    ></span>
+                    <div>
+                      <strong>No sunlight</strong><small>0 or below</small>
+                    </div>
+                  </li>
+                  <li class="legend-item">
+                    <span
+                      class="legend-color"
+                      data-irradiance-level="Poor"
+                      aria-hidden="true"
+                    ></span>
+                    <div>
+                      <strong>Poor</strong><small>Above 0 to below 200</small>
+                    </div>
+                  </li>
+                  <li class="legend-item">
+                    <span
+                      class="legend-color"
+                      data-irradiance-level="Low"
+                      aria-hidden="true"
+                    ></span>
+                    <div>
+                      <strong>Low</strong><small>200 to below 500</small>
+                    </div>
+                  </li>
+                  <li class="legend-item">
+                    <span
+                      class="legend-color"
+                      data-irradiance-level="Moderate"
+                      aria-hidden="true"
+                    ></span>
+                    <div>
+                      <strong>Moderate</strong><small>500 to below 800</small>
+                    </div>
+                  </li>
+                  <li class="legend-item">
+                    <span
+                      class="legend-color"
+                      data-irradiance-level="Very good"
+                      aria-hidden="true"
+                    ></span>
+                    <div>
+                      <strong>Very good</strong
+                      ><small>800 to below 1,000</small>
+                    </div>
+                  </li>
+                  <li class="legend-item">
+                    <span
+                      class="legend-color"
+                      data-irradiance-level="Optimal"
+                      aria-hidden="true"
+                    ></span>
+                    <div>
+                      <strong>Optimal</strong><small>1,000 and above</small>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          <section class="result-section">
+            <h4>What Does This Prediction Mean?</h4>
+            <p id="categoryExplanation"></p>
+          </section>
+          <section class="result-section">
+            <h4>Insights &amp; Suggestions</h4>
+            <ul id="suggestions"></ul>
+          </section>
+        </section>
+
+        <section
+          id="educationSection"
+          class="card education-card"
+          aria-labelledby="educationHeading"
+        >
+          <h3 class="card-title" id="educationHeading">
+            Understanding Solar Irradiance
+          </h3>
+          <div class="education-layout">
+            <section class="education-section">
+              <h4>What is Solar Irradiance?</h4>
+              <p>Solar irradiance is the solar power received per unit area of a surface. It varies with the time of day, weather, atmospheric conditions, and geographical location.</p>
+            </section>
+            <section class="education-section">
+              <h4>What is Global Horizontal Irradiance (GHI)?</h4>
+              <p>GHI is the total solar irradiance reaching a horizontal surface. It combines direct sunlight with diffuse light scattered by the atmosphere.</p>
+              <dl class="ghi-terms">
+                <dt>Direct Normal Irradiance (DNI)</dt><dd>Direct solar power per unit area on a surface facing the Sun.</dd>
+                <dt>Diffuse Horizontal Irradiance (DHI)</dt><dd>Scattered solar power per unit area reaching a horizontal surface from the sky.</dd>
+                <dt>Solar zenith angle (θ<sub>z</sub>)</dt><dd>The angle between the Sun and the point straight overhead.</dd>
+              </dl>
+              <p><strong>GHI = DNI × cos(θ<sub>z</sub>) + DHI</strong></p>
+              <p>This equation explains the physical relationship. The app estimates GHI using its trained model. <a href="https://www.nrel.gov/docs/fy21osti/77635.pdf">Solar resource handbook</a></p>
+            </section>
+            <section class="education-section">
+              <h4>Understanding W/m²</h4>
+              <p>Watts per square metre (W/m²) measure incoming solar power per square metre. For example, 200 W/m² is relatively low and 900 W/m² is relatively high on the app’s scale.</p>
+              <p>Irradiance is power at a given time. Irradiation is energy accumulated over time, measured in Wh/m² or kWh/m². Incoming solar power and the electrical output of a panel are different quantities.</p>
+            </section>
+            <section class="education-section">
+              <h4>Factors Affecting Solar Irradiance</h4>
+              <p>Time of day, location, and season change the Sun’s position in the sky. Cloud cover, atmospheric moisture, particles such as dust, and other weather conditions can absorb or scatter sunlight.</p>
+              <p>The model uses temperature, pressure, humidity, wind speed and direction, and local time relative to sunrise and sunset. Cloud cover, solar elevation, and season are physical influences outside the model’s direct inputs.</p>
+            </section>
+            <section class="education-section">
+              <h4>Why is Solar Irradiance Measured?</h4>
+              <p>Measurements show how sunlight intensity and solar energy availability change. They support environmental and renewable energy studies, solar resource estimates, and early screening for potential solar installations. This app is an educational demonstration.</p>
+            </section>
+            <section class="education-section" data-prediction-detail>
+              <h4 id="predictionMethodHeading">How Does This Application Predict Solar Irradiance?</h4>
+              <ol>
+                <li>Enter weather and local times or retrieve them from Open-Meteo.</li>
+                <li>Flask validates the inputs and converts measurement units.</li>
+                <li>The app builds nine weather and time features.</li>
+                <li>The trained Histogram Gradient Boosting Regressor estimates GHI.</li>
+                <li>The app clips negative predictions to zero and displays the result in W/m².</li>
+              </ol>
+              <p>The estimate comes from the trained regression model. The physical GHI equation in the education card explains how direct and diffuse sunlight contribute to GHI.</p>
+            </section>
+            <section class="education-section" data-prediction-detail>
+              <h4>Machine Learning Models</h4>
+              <p><strong>Random Forest Regressor</strong> averages predictions from many decision trees. It remains a comparison model.</p>
+              <p><strong>Histogram Gradient Boosting Regressor</strong> groups numerical values into bins and builds trees in sequence to reduce earlier prediction errors. Flask uses this model.</p>
+            </section>
+            <section class="education-section" data-prediction-detail>
+              <h4>Training Dataset and Model Performance</h4>
+              <p><strong>NASA POWER, 2024</strong> · 10 locations · 50,000 records · 40,000 training · 10,000 testing · 9 input features</p>
+              <table class="model-table" aria-label="Model comparison on the test set">
+                <thead><tr><th scope="col">Metric</th><th scope="col">Random Forest</th><th scope="col">Histogram Gradient Boosting</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">MAE (W/m²)</th><td>43.78</td><td>43.30</td></tr>
+                  <tr><th scope="row">RMSE (W/m²)</th><td>92.35</td><td>89.99</td></tr>
+                  <tr><th scope="row">R²</th><td>0.8878</td><td>0.8935</td></tr>
+                  <tr><th scope="row">Mean bias (W/m²)</th><td>+5.86</td><td>+5.01</td></tr>
+                  <tr><th scope="row">Model size</th><td>8.93 MiB</td><td>0.60 MiB</td></tr>
+                </tbody>
+              </table>
+              <p>MAE is the average absolute error. RMSE gives larger errors more weight. R² compares squared error with a baseline that predicts the test-set mean. Positive mean bias indicates overprediction.</p>
+              <p>Histogram Gradient Boosting had slightly lower errors and a substantially smaller file. The test holds out later hours in the same ten cities.</p>
+            </section>
+            <section id="indiaSolarResource" class="education-section">
+              <h4 id="indiaSolarResourceHeading">Solar Resource Distribution in India</h4>
+              <figure class="education-map" aria-labelledby="indiaSolarResourceHeading">
+                <div>
+                  <a
+                    class="education-map-link"
+                    href="{{ url_for('static', filename='images/india-solar-resource-map.png') }}"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Open the full-size India solar resource map in a new tab"
+                  >
+                    <img
+                      src="{{ url_for('static', filename='images/india-solar-resource-map.png') }}"
+                      width="1842"
+                      height="2294"
+                      alt="Map of India showing average global horizontal irradiation from 1999 to 2018, with daily and yearly totals in kilowatt-hours per square metre."
+                    />
+                  </a>
+                  <p class="map-source"><a href="#mapCredit">Source: Global Solar Atlas map credits</a></p>
+                </div>
+                <figcaption>
+                  <p>
+                    This map illustrates the long-term average global horizontal
+                    irradiation across India. Solar energy availability varies
+                    geographically due to climatic conditions, atmospheric factors
+                    and geographical location. The map represents historical solar
+                    energy resources rather than real-time solar irradiance predictions.
+                  </p>
+                </figcaption>
+              </figure>
+            </section>
+            <section class="education-section">
+              <h4>Application Limitations</h4>
+              <p>Predictions are model estimates. The model learned from historical hourly NASA POWER data, while live Open-Meteo weather uses current timestamps. Performance may vary across locations and weather conditions. The test covered later hours in ten known locations. Use the app for academic and educational demonstration.</p>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

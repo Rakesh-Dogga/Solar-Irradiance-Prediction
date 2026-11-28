@@ -1,0 +1,182 @@
+{
+  "dataset": {
+    "path": "data/nasa_power/prepared/solar_irradiance_2024_50k.csv",
+    "file_size_bytes": 7378505,
+    "sha256": "038a26356328ffbd0c925c10630b1f09a4a932d085160afcfc51f2663ff8de67"
+  },
+  "features_in_order": [
+    "Temperature",
+    "Pressure",
+    "Humidity",
+    "Speed",
+    "WindDirection_sin",
+    "WindDirection_cos",
+    "TimeOfDay_sin",
+    "TimeOfDay_cos",
+    "DaylightPosition"
+  ],
+  "feature_units_in_order": [
+    "degrees Celsius",
+    "surface kPa",
+    "%",
+    "m/s",
+    "dimensionless",
+    "dimensionless",
+    "dimensionless",
+    "dimensionless",
+    "dimensionless"
+  ],
+  "target": "ghi_mean_w_m2",
+  "target_unit": "W/m²",
+  "rows": 50000,
+  "training_rows": 40000,
+  "testing_rows": 10000,
+  "split": "Earliest 80% per location for training, remaining hours for testing at the same locations",
+  "per_location": {
+    "cape_town": {
+      "training_rows": 4000,
+      "testing_rows": 1000,
+      "last_training_hour_utc": "2024-10-19T02:00:00Z",
+      "first_testing_hour_utc": "2024-10-19T04:00:00Z"
+    },
+    "dubai": {
+      "training_rows": 4000,
+      "testing_rows": 1000,
+      "last_training_hour_utc": "2024-10-20T04:00:00Z",
+      "first_testing_hour_utc": "2024-10-20T05:00:00Z"
+    },
+    "honolulu": {
+      "training_rows": 4000,
+      "testing_rows": 1000,
+      "last_training_hour_utc": "2024-10-19T08:00:00Z",
+      "first_testing_hour_utc": "2024-10-19T09:00:00Z"
+    },
+    "hyderabad": {
+      "training_rows": 4000,
+      "testing_rows": 1000,
+      "last_training_hour_utc": "2024-10-19T02:00:00Z",
+      "first_testing_hour_utc": "2024-10-19T03:00:00Z"
+    },
+    "jaisalmer": {
+      "training_rows": 4000,
+      "testing_rows": 1000,
+      "last_training_hour_utc": "2024-10-19T22:00:00Z",
+      "first_testing_hour_utc": "2024-10-19T23:00:00Z"
+    },
+    "london": {
+      "training_rows": 4000,
+      "testing_rows": 1000,
+      "last_training_hour_utc": "2024-10-19T05:00:00Z",
+      "first_testing_hour_utc": "2024-10-19T06:00:00Z"
+    },
+    "mumbai": {
+      "training_rows": 4000,
+      "testing_rows": 1000,
+      "last_training_hour_utc": "2024-10-20T00:00:00Z",
+      "first_testing_hour_utc": "2024-10-20T01:00:00Z"
+    },
+    "phoenix": {
+      "training_rows": 4000,
+      "testing_rows": 1000,
+      "last_training_hour_utc": "2024-10-20T06:00:00Z",
+      "first_testing_hour_utc": "2024-10-20T08:00:00Z"
+    },
+    "singapore": {
+      "training_rows": 4000,
+      "testing_rows": 1000,
+      "last_training_hour_utc": "2024-10-19T13:00:00Z",
+      "first_testing_hour_utc": "2024-10-19T15:00:00Z"
+    },
+    "sydney": {
+      "training_rows": 4000,
+      "testing_rows": 1000,
+      "last_training_hour_utc": "2024-10-19T02:00:00Z",
+      "first_testing_hour_utc": "2024-10-19T04:00:00Z"
+    }
+  },
+  "prediction_policy": "Clip raw predictions at zero for scoring, as in Phase 3C; Joblib stores the bare estimator",
+  "metric_units": {
+    "mae": "W/m²",
+    "rmse": "W/m²",
+    "r2": "dimensionless",
+    "mean_bias": "W/m² (prediction minus target)"
+  },
+  "data_attribution": "data/nasa_power/ATTRIBUTION.md",
+  "versions": {
+    "pandas": "3.1.0",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "models": {
+    "random_forest": {
+      "artifact": {
+        "path": "models/nasa_power/portfolio_2024/random_forest.joblib",
+        "file_size_bytes": 9362190,
+        "sha256": "8296ee500c0ffa1762608eb2af976081d8f7b516664e1eaf22603e3be264ec57"
+      },
+      "parameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "criterion": "squared_error",
+        "max_depth": 20,
+        "max_features": 0.7,
+        "max_leaf_nodes": null,
+        "max_samples": 0.85,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 10,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 100,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "mae": 43.77695102874529,
+      "rmse": 92.35069911976694,
+      "r2": 0.8877999496324845,
+      "mean_bias": 5.857926895961161,
+      "raw_negative_predictions": 0,
+      "verified_reload_predictions": 10000
+    },
+    "hist_gradient_boosting": {
+      "artifact": {
+        "path": "models/nasa_power/portfolio_2024/hist_gradient_boosting.joblib",
+        "file_size_bytes": 624965,
+        "sha256": "c8d13784b1c18096493ae609c74f663fb49534b5b63c21c8a7f82c1c15b7db8d"
+      },
+      "parameters": {
+        "categorical_features": "from_dtype",
+        "early_stopping": false,
+        "interaction_cst": null,
+        "l2_regularization": 0.1,
+        "learning_rate": 0.1,
+        "loss": "squared_error",
+        "max_bins": 255,
+        "max_depth": 10,
+        "max_features": 1.0,
+        "max_iter": 200,
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 20,
+        "monotonic_cst": null,
+        "n_iter_no_change": 10,
+        "quantile": null,
+        "random_state": 42,
+        "scoring": "loss",
+        "tol": 1e-07,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "mae": 43.29930421079605,
+      "rmse": 89.9905296661025,
+      "r2": 0.8934615699254177,
+      "mean_bias": 5.007494813450331,
+      "raw_negative_predictions": 2063,
+      "verified_reload_predictions": 10000
+    }
+  }
+}

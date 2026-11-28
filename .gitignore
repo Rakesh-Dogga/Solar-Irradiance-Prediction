@@ -1,0 +1,85 @@
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+.envrc
+.aws/
+.ssh/
+credentials.json
+secrets.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# IDE and editor files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Test and tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local automated tests, with public coverage notes
+/tests/*
+!/tests/README.md
+
+# Logs
+*.log
+
+# Generated evaluation reports
+/reports/
+
+# Historical models and experimental datasets
+/models/solar_regression.joblib
+/models/solar_regression_compressed.joblib
+/models/model_metadata.json
+/models/nasa_power/baselines/
+/models/nasa_power/tuned/
+/models/nasa_power/final/
+/data/external/
+/data/nasa_power/processed/
+/data/nasa_power/splits/
+
+# Original NASA POWER exports kept locally for reproducibility
+/data/nasa_power/raw/
+
+# Local backups and generated deployment files
+/backup/
+/backups/
+/.vercel/
+/.output/
+
+# Temporary model verification script
+verify_model_compression.py
+
+# Local weather smoke test with private location data
+/test_weather_api.py
+
+# Primary training datasets — redistribution rights unverified
+/data/Solar_Prediction.csv
+/data/prepared_dataset.csv
+/data/splits/train.csv
+/data/splits/test.csv
+
+# Temporary files
+*.tmp
+*.bak
+

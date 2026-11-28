@@ -1,0 +1,4 @@
+-r requirements.txt
+astral==3.2
+threadpoolctl==3.7.0
+tzdata==2026.5
