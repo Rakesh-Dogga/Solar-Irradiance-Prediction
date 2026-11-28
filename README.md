@@ -1,8 +1,8 @@
 # Solar Irradiance Prediction
 
-A Flask portfolio project that estimates solar irradiance in W/m² from local weather and time of day. It demonstrates how to prepare weather data, compare two regression models, and serve the selected model in a web application.
+A Flask project that estimates solar irradiance in W/m² from local weather and time of day. It demonstrates how to prepare weather data, compare two regression models, and serve the selected model in a web application.
 
-## What the app does
+## What this web-app does
 
 - Accepts manual weather inputs and optional, editable latitude, longitude, and IANA timezone fields. Browser geolocation can fill the location, weather, and time fields with current Open-Meteo data.
 - Displays estimated irradiance, a category, and suggestions based on whether the supplied time falls within daylight.
