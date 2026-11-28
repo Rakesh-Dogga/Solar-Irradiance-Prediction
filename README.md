@@ -1,5 +1,15 @@
 # Solar Irradiance Prediction
 
+
+https://github.com/user-attachments/assets/3ff4e949-1d3c-4d14-86e0-0ffe47c3252e
+
+
+## Project Demonstration
+The above video demonstrates manual solar irradiance
+prediction, automatic weather retrieval, and the
+interactive prediction dashboard.
+
+
 A Flask project that estimates solar irradiance in W/m² from local weather and time of day. It demonstrates how to prepare weather data, compare two regression models, and serve the selected model in a web application.
 
 ## What this web-app does
