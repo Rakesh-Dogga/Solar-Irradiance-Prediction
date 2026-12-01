@@ -490,16 +490,7 @@ The project passed 105 automated tests during local validation.
 
 Testing-related documentation is available in the `tests/` directory.
 
-## Project Documentation
 
-The project documentation follows the Software Development Life Cycle (SDLC) approach.
-
-| Document | Description | Status |
-|---|---|---|
-| Software Requirements Specification (SRS) | Defines the functional and non-functional requirements of the system. | Completed |
-| Software Design Document (SDD) | Describes system architecture, module design, datasets, feature engineering, API integration, and UML diagrams. | In progress |
-| Software Test Report | Documents testing methodology, test cases, and evaluation results. | Planned |
-| References | Contains research papers, dataset sources, and technical resources. | Planned |
 
 ## Limitations
 
